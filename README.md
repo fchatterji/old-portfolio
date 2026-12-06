@@ -49,7 +49,7 @@ tests/                              node:test suites
 - `npm.cmd run check:external` – the link checker plus a live request to every external link (not run in CI).
 - `npm.cmd run lint` – ESLint, stylelint and Prettier `--check`.
 - `npm.cmd run format` – Prettier `--write`.
-- CI (`.github/workflows/ci.yml`) runs install, lint, `php -l contact.php` and the tests on pushes and pull requests to `master`.
+- CI (`.github/workflows/ci.yml`) runs install, lint, `php -l contact.php` and the tests on pushes and pull requests to `main`.
 
 ## Notes
 
@@ -60,4 +60,4 @@ State when revived in 2026 and what was fixed (the look and text are unchanged):
 - Invalid HTML on the CV page (stray `</div>`, percentage/pixel `width`/`height` attributes on `<embed>`).
 - The contact form inputs had no `name` attributes, so `contact.php` never received any data; the PHP now also strips line breaks and validates the email before using them in mail headers.
 - The zero-width space (`&#8203;`) after each `</nav>` is intentional to keep: it produces one line of spacing above the content.
-- GitHub Pages is not enabled for this repo; the default branch is `master`.
+- GitHub Pages is not enabled for this repo; the default branch is `main`.

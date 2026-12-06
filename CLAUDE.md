@@ -27,4 +27,4 @@ Archived 2016 static portfolio site: plain HTML pages, one stylesheet, one brows
 
 - Archived site: keep the look and the text unchanged. Don't remove the `&#8203;` after `</nav>` (it adds a line of spacing) or rename classes/ids used by CSS or JS.
 - Don't add personal data (contact details, addresses, new CV content).
-- Default branch is `master` (not `main`). Commit on it and push; formatting changes in their own commit.
+- Default branch is `main`. Commit on it and push; formatting changes in their own commit.
