@@ -183,6 +183,13 @@ img {
 
 
 
+/* CV */
+.cv {
+  width: 80%;
+  height: 800px; }
+
+
+
 /* CONTACT FORM */
 #contact {
   width:40%;
