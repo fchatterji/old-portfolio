@@ -1,89 +1,44 @@
-debugger;
-document.getElementById("fname").addEventListener("blur", validateForm);
-document.getElementById("email").addEventListener("blur", validateForm);
-document.getElementById("message").addEventListener("blur", validateForm);
+// Client-side validation for the contact form: each field shows its error
+// message when it loses focus, and the Send button stays disabled until all
+// three fields are valid.
 
-function validateForm() {
+const EMAIL_PATTERN =
+  /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
-  console.log("test")
-  submit = document.getElementById("submit-btn");
-
-  if (validateName() === true && validateEmail() === true && validateMessage() === true) {
-    submit.disabled = false;
-    console.log("a")
-  }
-  else {
-    submit.disabled = true;
-    console.log("b")
-  }
+function showError(errorId, isValid) {
+  document.getElementById(errorId).style.display = isValid ? "none" : "block";
+  return isValid;
 }
 
 function validateName() {
-  
-  fname = document.getElementById("fname");
-
-  fnameError = document.getElementById("fnameError");
-
-  if (fname.value != "") {
-    fnameError.style.display='none';
-    return true;
-  } 
-
-  else {
-    fnameError.style.display='block';
-    return false;
-  }
-
-
+  const fname = document.getElementById("fname");
+  return showError("fnameError", fname.value !== "");
 }
-
-
 
 function validateEmail() {
-  
-  email = document.getElementById("email");
-  emailError = document.getElementById("emailError");
-
-  var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-
-  if (re.test(email.value)) {
-    emailError.style.display='none';
-    return true;
-  } 
-
-  else {
-    emailError.style.display='block';
-    return false;
-  }
-
-
+  const email = document.getElementById("email");
+  return showError("emailError", EMAIL_PATTERN.test(email.value));
 }
-
 
 function validateMessage() {
-  
-  message = document.getElementById("message");
-  messageError = document.getElementById("messageError");
-
-  if (message.value != "") {
-    messageError.style.display='none';
-    return true;
-  } 
-
-  else {
-    messageError.style.display='block';
-    return false;
-  }
-
-
+  const message = document.getElementById("message");
+  return showError("messageError", message.value !== "");
 }
 
+function validateForm() {
+  const submit = document.getElementById("submit-btn");
+  submit.disabled = !(validateName() && validateEmail() && validateMessage());
+}
 
+const fieldValidators = {
+  fname: validateName,
+  email: validateEmail,
+  message: validateMessage,
+};
 
-
-
-
-
-
-
-
+for (const [fieldId, validateField] of Object.entries(fieldValidators)) {
+  document.getElementById(fieldId).addEventListener("blur", () => {
+    validateField();
+    validateForm();
+  });
+}

@@ -1,7 +1,6 @@
 /* GENERAL RULES */
 
-/*this makes the -moz-box sizing more elegant 
-check https://css-tricks.com/box-sizing/ for details*/
+/* inherited box-sizing, see https://css-tricks.com/box-sizing/ */
 html {
   box-sizing: border-box; }
 
@@ -10,8 +9,6 @@ html {
 
 a {
   text-decoration: none;
-  color: #999;
-  /* avoids underligned links */
   color: #FF5C00;
   transition: color 0.2s ease; }
 
@@ -97,17 +94,7 @@ body {
 
   .nav ul:hover li {
     display: block;
-    margin: 0 0 5px; }
-
-  /* right nav */
-  .nav.right ul {
-    left: auto;
-    right: 0; }
-
-  /* center nav */
-  .nav.center ul {
-    left: 50%;
-    margin-left: -90px; } }
+    margin: 0 0 5px; } }
 
 
 
@@ -216,8 +203,7 @@ textarea {
 
 #emailError, #fnameError, #messageError {
   display: none;
-  clear:left;
-  clear:right;
+  clear: right;
   float:right;
   color:white;
 }
