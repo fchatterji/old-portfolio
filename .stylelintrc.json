@@ -1,0 +1,8 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "ignoreFiles": ["css/reset.css", "node_modules/**"],
+  "rules": {
+    "media-feature-range-notation": "prefix",
+    "selector-id-pattern": null
+  }
+}

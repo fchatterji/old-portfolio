@@ -4,7 +4,7 @@
 html {
   box-sizing: border-box; }
 
-*, *:before, *:after {
+*, *::before, *::after {
   box-sizing: inherit; }
 
 a {
@@ -16,7 +16,7 @@ a:hover {
   opacity:0.60; }
 
 body {
-  background-color: #333333;
+  background-color: #333;
   color: #999;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 1.2em;
@@ -72,15 +72,17 @@ body {
     left: 0;
     background: #fff;
     border-radius: 5px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+    box-shadow: 0 1px 2px rgb(0 0 0 / 30%); }
 
   .nav li {
     display: none;
+
     /* hide all <li> items */
     margin: 0; }
 
   .nav .current {
     display: block;
+
     /* show only current <li> item */ }
 
   .nav a {
@@ -126,7 +128,7 @@ body {
 
 /* GRID */
 .grid {
-  padding: 1.4375em 0em;
+  padding: 1.4375em 0;
   border-top: 3px double #999;
   border-bottom: 3px double #999; }
 
@@ -187,14 +189,14 @@ img {
 label {
   float:left;
   padding: 10px;
-  margin: 15px 0px;
+  margin: 15px 0;
 }
 
 input, textarea {
   float:right;
   width: 70%;
   padding: 10px;
-  margin: 15px 0px;
+  margin: 15px 0;
 }
 
 textarea {
@@ -226,6 +228,7 @@ textarea {
   .copyright {
     float: left;
     text-align: left; } }
+
 @media screen and (min-width: 50em) {
   .contact {
     float: right;

@@ -1,0 +1,28 @@
+{
+  "name": "old-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An alternate portfolio website from 2016 (archived)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "lint": "eslint . && stylelint \"css/**/*.css\" && prettier --check .",
+    "format": "prettier --write .",
+    "test": "npm run test:html && npm run test:links && node --test",
+    "test:html": "html-validate \"*.html\"",
+    "test:links": "node scripts/check-links.mjs",
+    "check:external": "node scripts/check-links.mjs --external"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.26.0",
+    "prettier": "^3.10.2",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0"
+  }
+}
